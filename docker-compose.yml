@@ -1,0 +1,25 @@
+services:
+  map-search:
+    build: .
+    container_name: nomad_map_search
+    restart: unless-stopped
+    ports:
+      - "8400:8080"
+    volumes:
+      - /opt/project-nomad/storage/maps/pmtiles:/data/pmtiles:ro
+      - map-search-index:/data/index
+    environment:
+      - PMTILES_DIR=/data/pmtiles
+      - INDEX_DIR=/data/index
+      - NOMAD_HOST=nomad_admin:8080
+    networks:
+      - default
+      - nomad_net
+
+volumes:
+  map-search-index:
+
+networks:
+  nomad_net:
+    external: true
+    name: project-nomad_default
